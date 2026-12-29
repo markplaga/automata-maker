@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automata Maker</title>
+<meta name="claude:search" content="A design tool for hand-cranked wooden automata. Pick a motion (flap, nod or waddle) and a figure, adjust the swing and timing, and it works out the cams, gears, box and laser-cut parts. Shows the machine turning in 3D on a cobalt blue stage, with cut sheets as SVG and DXF, a shopping list and build steps. Six finished examples: owl, hen, penguin, butterfly, longneck dinosaur and robot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Grandstander:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<header class="band">
+  <h1>Automata Maker</h1>
+  <p>Pick a motion. Get a hand-cranked wooden machine you can cut and build.</p>
+  <div class="tools">
+    <button id="undo" title="Undo (Ctrl+Z)">Undo</button><button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+    <button id="save">Save design</button><button id="open">Open design</button><input id="file" type="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+
+<main>
+<section class="blue band">
+  <div class="scroll" id="examples" role="group" aria-label="Ready-made examples"></div>
+  <div id="lab">
+    <div id="stage">
+      <canvas id="view" aria-label="3D view of the automaton. Drag to look around."></canvas>
+      <div id="flat" hidden></div>
+      <div id="views">
+        <button data-view="front">Front</button><button data-view="side">Side</button><button data-view="back">Back</button>
+        <label class="check"><input type="checkbox" id="xray">See-through box</label>
+        <label class="mini" for="explode">Take apart<input type="range" id="explode" min="0" max="100" value="0"></label>
+      </div>
+      <div id="crank">
+        <svg id="dial" viewBox="-60 -60 120 120" role="slider" tabindex="0" aria-label="Crank" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0">
+          <circle r="56" class="d0"/><path d="M-30 -36A47 47 0 0 1 30 -36" class="d1"/><path d="M22 -45L32 -34L18 -33" class="d1"/>
+          <g id="arm"><rect x="-9" y="-41" width="18" height="50" rx="9" class="d2"/><circle cy="-32" r="13" class="d3"/><circle r="4" class="d4"/></g>
+        </svg>
+        <div><button id="play" aria-pressed="false">Pause</button><label class="mini" for="speed">Speed<input type="range" id="speed" min="5" max="90" value="32"></label></div>
+      </div>
+    </div>
+    <form id="panel" autocomplete="off">
+      <fieldset><legend>Motion</legend><div class="seg" id="motions"></div><p id="blurb"></p></fieldset>
+      <fieldset><legend>Figure</legend><div class="seg two" id="figs"></div></fieldset>
+      <fieldset><legend>Swing</legend>
+        <label for="up"><span id="upL">Up</span><output id="upO"></output></label><input type="range" id="up" min="2" max="40">
+        <label for="down" id="downL"><span>Down</span><output id="downO"></output></label><input type="range" id="down" min="2" max="40">
+      </fieldset>
+      <fieldset><legend>Timing</legend><div class="seg three" id="feels"></div>
+        <label for="rise"><span id="riseL">Time going up</span><output id="riseO"></output></label><input type="range" id="rise" min="15" max="70">
+        <label for="hold"><span id="holdL">Hold at the top</span><output id="holdO"></output></label><input type="range" id="hold" min="0" max="50">
+        <label for="fall"><span id="fallL">Time coming down</span><output id="fallO"></output></label><input type="range" id="fall" min="15" max="70">
+        <label for="beats"><span>Moves per camshaft turn</span><select id="beats"><option>1</option><option>2</option><option>3</option></select></label>
+      </fieldset>
+      <details><summary>Material and machine</summary>
+        <label for="size"><span>Figure size</span><output id="sizeO"></output></label><input type="range" id="size" min="85" max="140" step="5">
+        <label for="t"><span>Wood thickness</span><output id="tO"></output></label><input type="range" id="t" min="2.7" max="4.5" step="0.1">
+        <label for="kerf"><span>Laser kerf</span><output id="kerfO"></output></label><input type="range" id="kerf" min="0" max="0.3" step="0.01">
+        <label for="dowel"><span>Shaft dowel</span><select id="dowel"><option value="5">5 mm</option><option value="6">6 mm</option><option value="6.35">1/4 inch</option><option value="8">8 mm</option></select></label>
+        <label for="ratio"><span>Gearing</span><select id="ratio"><option value="0">No gears, direct crank</option><option value="1">1 crank turn per cycle</option><option value="2">2 crank turns per cycle</option><option value="3">3 crank turns per cycle</option></select></label>
+        <label class="check"><input type="checkbox" id="painted">Show painted</label>
+      </details>
+    </form>
+  </div>
+  <div id="status" role="status"></div>
+</section>
+
+<section class="band">
+  <h2>Cams and gears</h2>
+  <p id="camsay"></p>
+  <div class="cols"><figure><svg id="curve" role="img" aria-label="Lift of each push rod through one cycle"></svg><figcaption>Rod lift over one full cycle. Drag to turn the machine.</figcaption></figure>
+  <figure><svg id="train" role="img" aria-label="Cams, gears and crank seen from the crank side"></svg><figcaption id="traincap"></figcaption></figure></div>
+  <dl id="checks"></dl>
+</section>
+
+<section class="yellow band">
+  <div class="head"><h2>Cut sheets</h2>
+    <div class="tools"><label for="sheet" class="inline">Sheet<select id="sheet"><option value="300x200">300 × 200 mm</option><option value="400x300">400 × 300 mm</option><option value="600x300">600 × 300 mm</option><option value="600x400">600 × 400 mm</option></select></label>
+    <span class="seg" id="tabs"></span><button class="go" id="svg">Get SVG</button><button class="go" id="dxf">Get DXF</button></div></div>
+  <div id="sheetbox"></div>
+  <p class="key"><i class="cut"></i>Cut <i class="eng"></i>Engrave <span id="msg" role="status"></span></p>
+</section>
+
+<section class="band">
+  <h2>Build it</h2>
+  <div class="cols build"><ol id="steps"></ol>
+  <div><h3>To buy</h3><ul id="buy"></ul><h3>Parts</h3><ul id="parts"></ul></div></div>
+</section>
+</main>
+<dialog id="copybox"><h3 id="copytitle"></h3><p>Downloads aren't available here. Copy the file's text and save it yourself.</p><textarea id="copytext" readonly aria-label="File text"></textarea><div class="tools"><button id="copy" class="go">Copy</button><button id="closebox">Close</button></div></dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

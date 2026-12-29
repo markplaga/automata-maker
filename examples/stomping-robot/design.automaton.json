@@ -1,0 +1,20 @@
+{
+  "app": "automata-maker",
+  "v": 1,
+  "settings": {
+    "size": 110,
+    "up": 10,
+    "down": 10,
+    "rise": 25,
+    "hold": 25,
+    "fall": 25,
+    "beats": 1,
+    "ratio": 2,
+    "t": 3,
+    "dowel": 6,
+    "kerf": 0.15,
+    "sheet": "400x300",
+    "painted": true,
+    "fig": "robot"
+  }
+}
