@@ -1,20 +1,32 @@
 {
   "app": "automata-maker",
-  "v": 1,
+  "v": 2,
   "settings": {
-    "size": 100,
-    "up": 32,
-    "down": 22,
-    "rise": 50,
-    "hold": 0,
-    "fall": 50,
-    "beats": 1,
+    "scenery": "none",
     "ratio": 2,
     "t": 3,
     "dowel": 6,
     "kerf": 0.15,
     "sheet": "400x300",
     "painted": true,
-    "fig": "owl"
+    "cast": [
+      {
+        "fig": "owl",
+        "size": 100,
+        "flip": false,
+        "moves": [
+          {
+            "up": 32,
+            "down": 22,
+            "rise": 50,
+            "hold": 0,
+            "fall": 50,
+            "beats": 1,
+            "pause": 0,
+            "start": 0
+          }
+        ]
+      }
+    ]
   }
 }

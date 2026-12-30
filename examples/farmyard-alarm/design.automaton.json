@@ -1,0 +1,100 @@
+{
+  "app": "automata-maker",
+  "v": 2,
+  "settings": {
+    "scenery": "farm",
+    "ratio": 3,
+    "t": 3,
+    "dowel": 6,
+    "kerf": 0.15,
+    "sheet": "600x400",
+    "painted": true,
+    "cast": [
+      {
+        "fig": "hen",
+        "size": 90,
+        "flip": false,
+        "moves": [
+          {
+            "up": 5,
+            "down": 38,
+            "rise": 42,
+            "hold": 18,
+            "fall": 34,
+            "beats": 1,
+            "pause": 0,
+            "start": 10
+          }
+        ]
+      },
+      {
+        "fig": "chick",
+        "size": 90,
+        "flip": false,
+        "moves": [
+          {
+            "up": 5,
+            "down": 0,
+            "rise": 50,
+            "hold": 0,
+            "fall": 50,
+            "beats": 3,
+            "pause": 0,
+            "start": 0
+          }
+        ]
+      },
+      {
+        "fig": "fox",
+        "size": 100,
+        "flip": false,
+        "moves": [
+          {
+            "up": 18,
+            "down": 0,
+            "rise": 34,
+            "hold": 22,
+            "fall": 34,
+            "beats": 1,
+            "pause": 0,
+            "start": 45
+          }
+        ]
+      },
+      {
+        "fig": "chick",
+        "size": 100,
+        "flip": false,
+        "moves": [
+          {
+            "up": 5,
+            "down": 0,
+            "rise": 50,
+            "hold": 0,
+            "fall": 50,
+            "beats": 3,
+            "pause": 0,
+            "start": 15
+          }
+        ]
+      },
+      {
+        "fig": "hen",
+        "size": 85,
+        "flip": true,
+        "moves": [
+          {
+            "up": 5,
+            "down": 38,
+            "rise": 42,
+            "hold": 18,
+            "fall": 34,
+            "beats": 1,
+            "pause": 0,
+            "start": 60
+          }
+        ]
+      }
+    ]
+  }
+}

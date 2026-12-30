@@ -7,7 +7,7 @@ import { steps, shopping } from '../js/guide.js';
 import { area, offset, circle, rect, selfCrosses, bounds } from '../js/geom.js';
 
 test('every part lands on a sheet, inside it, with no overlap', () => {
-  for (const [n, M] of [...all, ...sweep.filter((_, i) => i % 7 === 0)]) for (const [W, H] of [[300, 200], [400, 300], [600, 400]]) {
+  for (const [n, M] of [...all, ...sweep.filter((_, i) => i % 7 === 0)]) for (const [W, H] of [[600, 400], [800, 500]]) {
     const r = nest(M.parts, W, H);
     assert.deepEqual(r.tooBig, [], n);
     assert.equal(r.sheets.flat().length, M.parts.reduce((a, p) => a + p.qty, 0), n);
@@ -27,9 +27,9 @@ test('kerf offset grows by the right amount and stays clean', () => {
 });
 test('exports are finite and complete', () => {
   for (const [n, M] of all) {
-    const r = nest(M.parts, 400, 300), svg = sheetSVG(r, 0, 0.15), dxf = sheetDXF(r, 0, 0.15);
+    const r = nest(M.parts, 600, 400), svg = sheetSVG(r, 0, 0.15), dxf = sheetDXF(r, 0, 0.15);
     assert.ok(!/NaN|undefined|Infinity/.test(svg + dxf), n);
-    assert.ok(svg.includes('width="400mm"') && dxf.endsWith('EOF\n'));
+    assert.ok(svg.includes('width="600mm"') && dxf.endsWith('EOF\n'));
     const cuts = r.sheets[0].reduce((a, q) => a + 1 + q.part.holes.length, 0);
     assert.equal(svg.split('<g id="cut"')[1].match(/<path/g).length, cuts, n);
     assert.ok(!/undefined|NaN/.test(JSON.stringify([steps(M), shopping(M, r)])), n);

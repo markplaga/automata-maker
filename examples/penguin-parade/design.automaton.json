@@ -1,0 +1,83 @@
+{
+  "app": "automata-maker",
+  "v": 2,
+  "settings": {
+    "scenery": "ice",
+    "ratio": 3,
+    "t": 3,
+    "dowel": 6,
+    "kerf": 0.15,
+    "sheet": "600x400",
+    "painted": true,
+    "cast": [
+      {
+        "fig": "penguin",
+        "size": 105,
+        "flip": false,
+        "moves": [
+          {
+            "up": 11,
+            "down": 11,
+            "rise": 38,
+            "hold": 12,
+            "fall": 38,
+            "beats": 1,
+            "pause": 0,
+            "start": 0
+          }
+        ]
+      },
+      {
+        "fig": "penguin",
+        "size": 95,
+        "flip": false,
+        "moves": [
+          {
+            "up": 11,
+            "down": 11,
+            "rise": 38,
+            "hold": 12,
+            "fall": 38,
+            "beats": 1,
+            "pause": 0,
+            "start": 33
+          }
+        ]
+      },
+      {
+        "fig": "penguin",
+        "size": 85,
+        "flip": false,
+        "moves": [
+          {
+            "up": 11,
+            "down": 11,
+            "rise": 38,
+            "hold": 12,
+            "fall": 38,
+            "beats": 1,
+            "pause": 0,
+            "start": 67
+          }
+        ]
+      },
+      {
+        "fig": "chick",
+        "size": 85,
+        "flip": false,
+        "moves": [
+          {
+            "up": 5,
+            "down": 0,
+            "rise": 50,
+            "hold": 0,
+            "fall": 50,
+            "beats": 3,
+            "pause": 0,
+            "start": 0
+          }
+        ]
+      }
+    ]
+  }
+}

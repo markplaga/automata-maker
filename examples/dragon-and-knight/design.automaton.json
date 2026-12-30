@@ -1,0 +1,69 @@
+{
+  "app": "automata-maker",
+  "v": 2,
+  "settings": {
+    "scenery": "castle",
+    "ratio": 3,
+    "t": 3,
+    "dowel": 6,
+    "kerf": 0.15,
+    "sheet": "600x400",
+    "painted": true,
+    "cast": [
+      {
+        "fig": "dragon",
+        "size": 100,
+        "flip": false,
+        "moves": [
+          {
+            "up": 8,
+            "down": 28,
+            "rise": 34,
+            "hold": 26,
+            "fall": 34,
+            "beats": 1,
+            "pause": 0,
+            "start": 0
+          },
+          {
+            "up": 14,
+            "down": 12,
+            "rise": 50,
+            "hold": 0,
+            "fall": 50,
+            "beats": 2,
+            "pause": 0,
+            "start": 0
+          },
+          {
+            "up": 14,
+            "down": 10,
+            "rise": 50,
+            "hold": 0,
+            "fall": 50,
+            "beats": 1,
+            "pause": 0,
+            "start": 0
+          }
+        ]
+      },
+      {
+        "fig": "knight",
+        "size": 95,
+        "flip": false,
+        "moves": [
+          {
+            "up": 28,
+            "down": 12,
+            "rise": 45,
+            "hold": 15,
+            "fall": 30,
+            "beats": 1,
+            "pause": 0,
+            "start": 45
+          }
+        ]
+      }
+    ]
+  }
+}

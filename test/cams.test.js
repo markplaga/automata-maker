@@ -9,7 +9,7 @@ test('the cut cam lifts its rod by exactly the designed amount', () => {
     const st = stateAt(M, i / 48 * TAU * (M.s.ratio || 1));
     M.rods.forEach((r, j) => {
       const top = bounds(rotate(r.profile, st.th)).y1;
-      assert.ok(Math.abs(top - M.base - st.lifts[j]) < 0.03, `${n} step ${i}: ${top - M.base} vs ${st.lifts[j]}`);
+      assert.ok(Math.abs(top - r.base - st.lifts[j]) < 0.03, `${n} step ${i}: ${top - r.base} vs ${st.lifts[j]}`);
     });
   }
 });

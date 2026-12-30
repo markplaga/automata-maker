@@ -35,7 +35,7 @@ export class View {
     this.r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     this.r.setPixelRatio(Math.min(2, devicePixelRatio)); this.r.shadowMap.enabled = true; this.r.shadowMap.type = THREE.PCFSoftShadowMap;
     this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(30, 1, 10, 4000); this.cam.up.set(0, 0, 1);
-    this.ctl = new OrbitControls(this.cam, canvas); this.ctl.enableDamping = false; this.ctl.maxPolarAngle = 1.75; this.ctl.minDistance = 150; this.ctl.maxDistance = 1800; this.ctl.enablePan = false;
+    this.ctl = new OrbitControls(this.cam, canvas); this.ctl.enableDamping = false; this.ctl.maxPolarAngle = 1.75; this.ctl.minDistance = 150; this.ctl.maxDistance = 3500; this.ctl.enablePan = false;
     this.ctl.addEventListener('change', () => this.render());
     canvas.style.touchAction = 'pan-y';
     this.scene.add(new THREE.HemisphereLight(0xffffff, 0xc9b094, 2.5));
@@ -75,13 +75,15 @@ export class View {
       const m = new THREE.Mesh(geo, dm); m.castShadow = m.receiveShadow = true; this.group.add(m); return { m, d };
     });
     this.setXray(this.xray);
+    const R = Math.max(230, M.W * 1.5 + 60); Object.assign(this.sun.shadow.camera, { left: -R, right: R, top: R + 30, bottom: -R }); this.sun.shadow.camera.updateProjectionMatrix();
     if (refit || !this.fitted) this.fit();
   }
   setXray(on) { this.xray = on; for (const [k, ms] of this.mats) if (k.endsWith('true')) for (const m of ms) { m.opacity = on ? 0.16 : 1; m.depthWrite = !on; } }
   fit(view = 'front') {
-    const M = this.M, wide = Math.max(1, 1.05 / this.cam.aspect), top = M.zTop + 105 * M.s.size / 100, d = (top * 2.3 + 70) * wide;
-    const dir = { front: [0.5, -1, 0.3], side: [1, -0.12, 0.08], back: [-0.55, 1, 0.35] }[view], l = Math.hypot(...dir);
-    this.ctl.target.set(view === 'front' ? 8 : 0, 0, top * 0.53); this.cam.position.set(...dir.map((v, i) => this.ctl.target.getComponent(i) + v / l * d)); this.ctl.update(); this.fitted = true; this.zoomed = 1; this.zoomFor();
+    const M = this.M, top = M.top, half = Math.tan(this.cam.fov * Math.PI / 360), wide = view === 'side' ? 190 : M.xr - M.xl + 45;
+    const d = Math.max((top * 1.24 + 30) / 2 / half, wide / 2 / half / this.cam.aspect) + (view === 'side' ? M.W : 60);
+    const dir = { front: [M.W > 100 ? 0.36 : 0.5, -1, 0.3], side: [1, -0.12, 0.08], back: [-0.55, 1, 0.35] }[view], l = Math.hypot(...dir);
+    this.ctl.target.set(view === 'side' ? 0 : (M.xl + M.xr) / 2 + 16, 0, top * 0.53); this.cam.position.set(...dir.map((v, i) => this.ctl.target.getComponent(i) + v / l * d)); this.ctl.update(); this.fitted = true; this.zoomed = 1; this.zoomFor();
   }
   zoomFor() { // step back as the parts spread out
     const z = 1 + 0.45 * this.explode, t = this.ctl.target; this.cam.position.sub(t).multiplyScalar(z / this.zoomed).add(t); this.zoomed = z; this.ctl.update();

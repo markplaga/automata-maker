@@ -1,20 +1,32 @@
 {
   "app": "automata-maker",
-  "v": 1,
+  "v": 2,
   "settings": {
-    "size": 100,
-    "up": 11,
-    "down": 11,
-    "rise": 38,
-    "hold": 12,
-    "fall": 38,
-    "beats": 1,
+    "scenery": "none",
     "ratio": 2,
     "t": 3,
     "dowel": 6,
     "kerf": 0.15,
     "sheet": "400x300",
     "painted": true,
-    "fig": "penguin"
+    "cast": [
+      {
+        "fig": "penguin",
+        "size": 100,
+        "flip": false,
+        "moves": [
+          {
+            "up": 11,
+            "down": 11,
+            "rise": 38,
+            "hold": 12,
+            "fall": 38,
+            "beats": 1,
+            "pause": 0,
+            "start": 0
+          }
+        ]
+      }
+    ]
   }
 }

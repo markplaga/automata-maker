@@ -5,8 +5,11 @@ import { all, sweep } from './cases.js';
 import { TAU, rotate, inside, selfCrosses, minWall, bounds } from '../js/geom.js';
 
 test('gears mesh without overlapping', () => {
-  for (const [n, M] of [...all, ...sweep.filter((_, i) => i % 5 === 0)]) {
-    if (!M.gears) continue;
+  const seen = new Set(); // identical gear pairs need testing only once
+  for (const [n, M] of [...all, ...sweep]) {
+    const key = M.gears && [M.gears.z1, M.gears.z2, M.gears.delta.toFixed(3)].join();
+    if (!M.gears || seen.has(key)) continue;
+    seen.add(key);
     const [big, small] = ['Cam gear', 'Crank gear'].map(q => M.parts.find(p => p.name.startsWith(q)));
     for (let i = 0; i < 24; i++) {
       const st = stateAt(M, i / 24 * TAU), A = rotate(big.outline, st.th);
@@ -19,7 +22,7 @@ test('gears mesh without overlapping', () => {
 test('the machine repeats after one cycle and the crank turns clockwise', () => {
   for (const [n, M] of all) {
     const N = M.s.ratio || 1, a = stateAt(M, 0.3), b = stateAt(M, 0.3 + TAU * N);
-    assert.ok(Math.abs(a.angle - b.angle) < 1e-9, n);
+    assert.ok(Math.abs(a.lifts[0] - b.lifts[0]) < 1e-9 && a.angles.every((v, i) => Math.abs(v - b.angles[i]) < 1e-9), n);
     assert.ok(stateAt(M, 0.4).crank < a.crank, n);
   }
 });

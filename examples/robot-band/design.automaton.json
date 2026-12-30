@@ -1,0 +1,86 @@
+{
+  "app": "automata-maker",
+  "v": 2,
+  "settings": {
+    "scenery": "stage",
+    "ratio": 3,
+    "t": 3,
+    "dowel": 6,
+    "kerf": 0.15,
+    "sheet": "600x400",
+    "painted": true,
+    "cast": [
+      {
+        "fig": "robot",
+        "size": 90,
+        "flip": false,
+        "moves": [
+          {
+            "up": 10,
+            "down": 10,
+            "rise": 25,
+            "hold": 25,
+            "fall": 25,
+            "beats": 1,
+            "pause": 0,
+            "start": 0
+          }
+        ]
+      },
+      {
+        "fig": "drummer",
+        "size": 100,
+        "flip": false,
+        "moves": [
+          {
+            "up": 10,
+            "down": 8,
+            "rise": 50,
+            "hold": 0,
+            "fall": 50,
+            "beats": 3,
+            "pause": 0,
+            "start": 0
+          },
+          {
+            "up": 10,
+            "down": 8,
+            "rise": 50,
+            "hold": 0,
+            "fall": 50,
+            "beats": 3,
+            "pause": 0,
+            "start": 17
+          },
+          {
+            "up": 5,
+            "down": 0,
+            "rise": 50,
+            "hold": 0,
+            "fall": 50,
+            "beats": 2,
+            "pause": 0,
+            "start": 0
+          }
+        ]
+      },
+      {
+        "fig": "robot",
+        "size": 90,
+        "flip": false,
+        "moves": [
+          {
+            "up": 10,
+            "down": 10,
+            "rise": 25,
+            "hold": 25,
+            "fall": 25,
+            "beats": 1,
+            "pause": 0,
+            "start": 50
+          }
+        ]
+      }
+    ]
+  }
+}

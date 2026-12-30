@@ -1,20 +1,32 @@
 {
   "app": "automata-maker",
-  "v": 1,
+  "v": 2,
   "settings": {
-    "size": 110,
-    "up": 10,
-    "down": 10,
-    "rise": 25,
-    "hold": 25,
-    "fall": 25,
-    "beats": 1,
+    "scenery": "none",
     "ratio": 2,
     "t": 3,
     "dowel": 6,
     "kerf": 0.15,
     "sheet": "400x300",
     "painted": true,
-    "fig": "robot"
+    "cast": [
+      {
+        "fig": "robot",
+        "size": 110,
+        "flip": false,
+        "moves": [
+          {
+            "up": 10,
+            "down": 10,
+            "rise": 25,
+            "hold": 25,
+            "fall": 25,
+            "beats": 1,
+            "pause": 0,
+            "start": 0
+          }
+        ]
+      }
+    ]
   }
 }

@@ -1,0 +1,117 @@
+{
+  "app": "automata-maker",
+  "v": 2,
+  "settings": {
+    "scenery": "sea",
+    "ratio": 3,
+    "t": 3,
+    "dowel": 6,
+    "kerf": 0.15,
+    "sheet": "600x400",
+    "painted": true,
+    "cast": [
+      {
+        "fig": "tail",
+        "size": 90,
+        "flip": false,
+        "moves": [
+          {
+            "up": 14,
+            "down": 0,
+            "rise": 50,
+            "hold": 0,
+            "fall": 50,
+            "beats": 1,
+            "pause": 0,
+            "start": 68
+          }
+        ]
+      },
+      {
+        "fig": "hump",
+        "size": 90,
+        "flip": false,
+        "moves": [
+          {
+            "up": 14,
+            "down": 0,
+            "rise": 50,
+            "hold": 0,
+            "fall": 50,
+            "beats": 1,
+            "pause": 0,
+            "start": 51
+          }
+        ]
+      },
+      {
+        "fig": "hump",
+        "size": 100,
+        "flip": false,
+        "moves": [
+          {
+            "up": 14,
+            "down": 0,
+            "rise": 50,
+            "hold": 0,
+            "fall": 50,
+            "beats": 1,
+            "pause": 0,
+            "start": 34
+          }
+        ]
+      },
+      {
+        "fig": "hump",
+        "size": 105,
+        "flip": false,
+        "moves": [
+          {
+            "up": 14,
+            "down": 0,
+            "rise": 50,
+            "hold": 0,
+            "fall": 50,
+            "beats": 1,
+            "pause": 0,
+            "start": 17
+          }
+        ]
+      },
+      {
+        "fig": "serpent",
+        "size": 110,
+        "flip": false,
+        "moves": [
+          {
+            "up": 16,
+            "down": 0,
+            "rise": 50,
+            "hold": 0,
+            "fall": 50,
+            "beats": 1,
+            "pause": 0,
+            "start": 0
+          }
+        ]
+      },
+      {
+        "fig": "boat",
+        "size": 90,
+        "flip": false,
+        "moves": [
+          {
+            "up": 9,
+            "down": 9,
+            "rise": 50,
+            "hold": 0,
+            "fall": 50,
+            "beats": 1,
+            "pause": 0,
+            "start": 30
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -9,7 +9,7 @@ test('push pins stay inside their slots through a full cycle', () => {
     const st = stateAt(M, i / 48 * TAU * (M.s.ratio || 1));
     for (const d of M.dowels.filter(d => d.turn === 'rod')) {
       const z = d.up + st.lifts[d.rod];
-      const mv = M.parts.filter(p => p.place?.turn === 'mover' && p.holes.length);
+      const mv = M.parts.filter(p => p.place?.turn === 'mover' && p.place.ch === d.ch && p.holes.length);
       const ok = mv.some(p => {
         const { o, a } = poseOf(p.place, st), [u, v] = rotate([[d.x - o[0], z - o[2]]], -a)[0];
         const pinInSlot = h => Array.from({ length: 12 }, (_, q) => [u + 1.5 * Math.cos(q / 12 * TAU), v + 1.5 * Math.sin(q / 12 * TAU)]).every(([x, y]) => inside(h, x, y));
